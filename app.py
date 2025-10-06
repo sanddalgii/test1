@@ -1,12 +1,17 @@
 # app.py
-# Streamlit 스탯 계산기 (체 STEP=50 / 마 STEP=25)
+# Streamlit 스탯 계산기 (탭 2개)
+# - 체력 STEP=50 / 마력 STEP=25
+# - 출력: 0.0조 (원단위 풀숫자)
+
 import streamlit as st
+
+# ---------------- 기본 설정 ----------------
+st.set_page_config(page_title="스탯 계산기", page_icon="🧮", layout="centered")
 
 BASE_VALUE = 10_000_000
 STEP_HP = 50
 STEP_MP = 25  # 마력은 1스텝 25
 
-# 체력 구간
 INTERVALS_HP = [
     (0,         300_000,   1),
     (300_000,   500_000,   2),
@@ -19,7 +24,7 @@ INTERVALS_HP = [
     (2_400_000, 2_600_000, 250),
     (2_600_000, 10**12,    300),
 ]
-# 마력 구간
+
 INTERVALS_MP = [
     (0,         300_000,   1),
     (300_000,   700_000,   2),
@@ -34,6 +39,7 @@ INTERVALS_MP = [
     (1_800_000, 10**12,    300),
 ]
 
+# ---------------- 유틸 ----------------
 def calc_total(x: int, intervals, step: int) -> int:
     total = 0
     for (L, U, M) in intervals:
@@ -47,11 +53,12 @@ def calc_total(x: int, intervals, step: int) -> int:
 
 def fmt_jo(n: int) -> str:
     return f"{n/10**12:,.1f}조"
+
 def fmt_jo_and_full(n: int) -> str:
     return f"{n/10**12:,.1f}조 ({n:,})"
 
-st.set_page_config(page_title="스탯 계산기", page_icon="🧮", layout="centered")
-st.title("🧮 스탯 계산기 (Streamlit)")
+# ---------------- UI ----------------
+st.title("🧮 스탯 계산기")
 
 tab1, tab2 = st.tabs(["누적스탯", "목표체마"])
 
